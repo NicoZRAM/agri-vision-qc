@@ -13,6 +13,7 @@ wheels/
 /data/
 /runs/
 /mlruns/
+/mlflow.db
 *.pt
 *.pth
 *.onnx
