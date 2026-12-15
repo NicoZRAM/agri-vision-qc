@@ -36,3 +36,14 @@ uv run python -m agri_vision_qc.data.download
 El script descarga el ZIP en `data/raw/`, comprueba su huella SHA-256 y verifica que todas las imágenes de las anotaciones están en disco.
 
 > Adamiak, M. (2020). *Lemons quality control dataset*. SoftwareMill. https://doi.org/10.5281/zenodo.3965568
+
+
+## División train/val/test
+
+Los 117 limones se reparten 60/20/20 entre entrenamiento, validación y test. Cada limón va entero a un único split y el reparto se estratifica por lote y podredumbre (ver `docs/decisiones.md`, decisión 002):
+
+```bash
+uv run python -m agri_vision_qc.data.split
+```
+
+El resultado se guarda en `configs/split_limones.csv` y se versiona en Git, porque forma parte de la definición del experimento.
